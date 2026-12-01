@@ -59,6 +59,21 @@
   NB-22 با کامیت 0e44c20 — ایزوله‌سازی تست‌های gate). جزئیات در PROJECT_HANDOFF.txt.
 
 ## باز نیست
+- چرخهٔ ۲۰۲۶-۱۲-۰۱ (شامگاهی — چرخهٔ ۳۵ سیزدهمین چرخهٔ متوالی): بدون باگ جدید.
+  بازبینی عمیق روی HEAD `fc7e3da8` (telescrape.py = ۵,۰۴۲ خط / ۲۴۳,۸۸۰ بایت، blob `dffbaf3a` — بی‌تغییر از ۱۱-۲۵).
+  کل فایل خط‌به‌خط خوانده شد (فرم/strings، UI helpers، bg loop/run/nap، Throttle/tg_call/NB-28، فایل‌هلپرها/sanitize/safe_ext/make_zip/folder_for،
+  secrets/NB-15، crypto بکاپ NB-12، App/NB-24/NB-14، dialogs/resolve/NB-17، download/NB-06، scrape/resume/NB-38/state، login/_login_wait/NB-36،
+  CLI، لایهٔ وب کامل، لانچر NB-21/TUN، ماشین حالت لاگین WB-14، APIهای WEB-04، PAGE فرانت، access gate، _selftest موتور ۵۱ + وب ۸۱).
+  وارسی‌های ماشینی: اسکن except لخت / آرگومان پیش‌فرض mutable / U+FFFD / TODO / الگوهای ناامن — بی‌یافته (تنها «XXXX2» خط ۲۰۰۲، منفی‌ساز عمدی خودتست bk.badmagic)؛
+  شمارش eq = ۱۳۲ خام = دقیقاً موتور ۵۱ + وب ۸۱ (سازگار با COLAB.md و نوت‌بوک)؛ JSON نوت‌بوک معتبر (۱۰ سلول)؛ bug.md سالم (۳۷,۳۱۰ بایت، tail حاضر)؛
+  هم‌گامی preview.html با PAGE با diff واقعی تأیید شد (تنها تفاوت: هدر کامنت + شیم mock-fetch — بدنه ۱,۲۵۷ خط یکسان).
+  کاندیدهای بررسی‌شده و ردشده در این چرخه: `status(f"...{size // MB}MB")` با size=0 (فقط نمایش، بی‌اثر)؛ pct/min(99) با total=max(1,·) گارد NB-08 (سالم)؛
+  finallyِ download پس از os.replace سشنِ .part را حذف می‌کند (فایل دیگر وجود ندارد، no-op)؛ `old` بیرون از LOCK در api_login_start (متغیر محلی، بی‌خطر)؛
+  api_logout با api_id ست‌شده در login_start (فاز ready بدون api_id ناممکن است)؛ escapeHtml در value/data-mv attributes (quoteها اسکیپ می‌شوند)؛
+  فراخوانی fmtSize/loadZips پیش از تعریف در poll (hoisting اعلان تابع)؛ state.json پیش از بافر متن در هر پیام (همان NB-38، سالم).
+  **Zero new confirmed bugs → مطابق قاعدهٔ «حدس = باگ نیست» هیچ تغییر کدی.**
+  یادداشت صادقانه: محیط ایجنت پایتون ندارد — `--selftest` و `ast.parse` اجرا نشد؛ تست واقعی در Colab با خود کاربر است.
+  تسک زمان‌بندی‌شده بدون دسترسی به رایانهٔ کاربر اجرا شد. PROJECT_HANDOFF.txt دست‌نخورده ماند؛ بدون ریلیز (CI ندارد).
 - چرخهٔ ۲۰۲۶-۱۲-۰۱ (چرخهٔ ۳۴ — دوازدهمین چرخهٔ متوالی بدون باگ جدید + فشرده‌سازی دوم): بازبینی عمیق
   روی HEAD `b5a35a91` (telescrape.py = ۵,۰۴۲ خط / ۲۴۳,۸۸۰ بایت، blob `dffbaf3a` — بی‌تغییر از ۱۱-۲۵
   تا ۱۱-۳۰). بازخوانی متمرکز این چرخه: مسیر download/NB-06 (تلاش/FloodWait جدا، .part اتمیک، DiskLow)،
