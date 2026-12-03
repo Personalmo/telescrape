@@ -59,6 +59,23 @@
   NB-22 با کامیت 0e44c20 — ایزوله‌سازی تست‌های gate). جزئیات در PROJECT_HANDOFF.txt.
 
 ## باز نیست
+- چرخهٔ ۲۰۲۶-۱۲-۰۳ (شامگاهی — چرخهٔ ۳۶ چهاردهمین چرخهٔ متوالی): بدون باگ جدید.
+  بازبینی عمیق روی HEAD `fd065b21` (telescrape.py = ۵,۰۴۲ خط / ۲۴۳,۸۸۰ بایت، blob `dffbaf3a` — بی‌تغییر از ۱۱-۲۵).
+  بازخوانی متمرکز این چرخه: download/NB-06، scrape/resume/NB-38/state، Throttle/tg_call/NB-28، crypto بکاپ NB-12
+  (bk_encrypt/decrypt/make/restore/_session_ok)، get_creds/NB-12، login/_login_wait/NB-36، App/NB-24/NB-14،
+  لانچر NB-21/TUN (_read_kernel_secrets/_port_free/_start_cloudflared/colab_launch)، ماشین حالت لاگین WB-14
+  (api_login_start/code/resend/2fa + _finish_login + _connect_and_flow)، APIهای WEB-04 (dialogs/resolve/chat/
+  start/stop/progress/zip/zips/move/settings/logout)، access gate + _access_remember + errorhandlerها،
+  PAGE_401، CLI/cli_main. اسکن‌های خودکار (except لخت، mutable defaults، نشت سکرت، U+FFFD، TODO/XXX) بی‌یافته
+  (تنها «XXXX2» = منفی‌ساز عمدی خودتست bk.badmagic). شمارش ماشینی eq = ۱۳۲ فراخوانی خام (۲ تعریفِ `def eq`
+  کنار گذاشته شد) = دقیقاً موتور ۵۱ + وب ۸۱ — سازگار با نوت‌بوک/COLAB.md. JSON نوت‌بوک معتبر (۱۰ سلول).
+  هم‌گامی preview.html با PAGE با diff واقعی تأیید (تنها هدر + شیم mock-fetch + newline پایانی؛ بدنه ۱,۲۶۰ خط یکسان).
+  کاندیدهای ردشدهٔ این چرخه: شمارش اولیهٔ eq=۱۳۴ (اثر شمارشِ دو تعریف eq — باگ نیست)، `size // MB` در پیام skip
+  با size=0 (نمایشی، گارد NB-08)، finallyِ download پس از os.replace (no-op سالم)، `old` بیرون از LOCK در
+  api_login_start (اتمیک و عمدی — NB-30)، hoisting fmtSize/loadZips در فرانت، escapeHtml در attributeها.
+  **Zero new confirmed bugs → NO code changes per «حدس = باگ نیست».** PROJECT_HANDOFF.txt دست‌نخورده؛
+  بدون ریلیز (CI ندارد). تسک بدون دسترسی به رایانهٔ Maral اجرا شد؛ محیط پایتون ندارد — `--selftest`
+  اجرا نشد؛ وارسی مرور دستی + fetch-back بایت‌دقیق بود.
 - چرخهٔ ۲۰۲۶-۱۲-۰۱ (شامگاهی — چرخهٔ ۳۵ سیزدهمین چرخهٔ متوالی): بدون باگ جدید.
   بازبینی عمیق روی HEAD `fc7e3da8` (telescrape.py = ۵,۰۴۲ خط / ۲۴۳,۸۸۰ بایت، blob `dffbaf3a` — بی‌تغییر از ۱۱-۲۵).
   کل فایل خط‌به‌خط خوانده شد (فرم/strings، UI helpers، bg loop/run/nap، Throttle/tg_call/NB-28، فایل‌هلپرها/sanitize/safe_ext/make_zip/folder_for،
@@ -328,3 +345,4 @@
 - چرخهٔ ۲۰۲۶-۱۱-۰۵ (سابقه): بازبینی کامل (HEAD — رکورد کامل در تاریخچهٔ git؛ NB-40 بسته شد).
 - چرخهٔ ۲۰۲۶-۱۱-۰۴ (سابقه): NB-38 فیکس 18fbb8e، NB-39 باز شد (بعداً df4f11e بسته شد) (HEAD 33a4f43).
 - چرخهٔ ۲۰۲۶-۱۱-۰۲ (سابقه): NB-37 فیکس 852c144 (HEAD 7f2516e)؛ ۱۱-۰۱: NB-36 فیکس 9419ab6؛ ۱۰-۳۰: NB-31/32/33؛ ۱۰-۲۹: NB-26…NB-30. (بازیابی NB-52: ادامهٔ رکوردهای قدیمی در هیچ snapshot موجود نیست — قربانی بریدگی تاریخی فایل.)
+
