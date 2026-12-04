@@ -59,6 +59,21 @@
   NB-22 با کامیت 0e44c20 — ایزوله‌سازی تست‌های gate). جزئیات در PROJECT_HANDOFF.txt.
 
 ## باز نیست
+- چرخهٔ ۲۰۲۶-۱۲-۰۴ (چرخهٔ ۳۷ — پانزدهمین چرخهٔ متوالی): بدون باگ جدید.
+  بازبینی عمیق روی HEAD `aa8f8596` (telescrape.py = ۵,۰۴۲ خط / ۲۴۳,۸۸۰ بایت، blob `dffbaf3a` — بی‌تغییر از ۱۱-۲۵).
+  بازخوانی متمرکز این چرخه: download/NB-06 (تلاش/FloodWait جدا، .part اتمیک، DiskLow، STALL)،
+  _check_token/WB-11 (compare_digest + کوتاه‌سازی ۱۲۸ بایتی، پشتیبان ?t=) و PAGE_401/TUN،
+  export_list/sanitize، چیدمان chmod سشن/بکاپ (0o600/0o700) و لانچر/app_token.
+  وارسی‌های ماشینی: اسکن except لخت / mutable defaults / نشت سکرت / U+FFFD / TODO /
+  os.system / pickle.load / verify=False بی‌یافته (تنها «XXXX2» = منفی‌ساز عمدی خودتست bk.badmagic)؛
+  شمارش eq = دقیقاً موتور ۵۱ + وب ۸۱ (سازگار با COLAB.md و نوت‌بوک)؛ JSON نوت‌بوک معتبر (۱۰ سلول)؛
+  هم‌گامی preview.html با PAGE با diff واقعی تأیید (تنها هدر کامنت + شیم mock-fetch + newline پایانی؛
+  هر ۲۲ خط diff در همین سه دسته). کاندیدهای ردشدهٔ این چرخه: چاپ «?key=» + app_token در کنسول لانچر
+  (لینک خصوصیِ صاحب ابزار، طراحی TUN — رد)؛ short_err(e) در پیام ln_no_app_token (جزئیات خطا فقط
+  کنسول محلی خود کاربر — رد)؛ status با size // MB در size=0 (نمایشی؛ ردِ پابرجای چرخه‌های ۳۴/۳۵/۳۶).
+  **Zero new confirmed bugs → NO code changes per «حدس = باگ نیست».** PROJECT_HANDOFF.txt دست‌نخورده؛
+  بدون ریلیز (CI ندارد). تسک بدون دسترسی به رایانهٔ Maral اجرا شد؛ محیط پایتون ندارد — `--selftest`
+  اجرا نشد؛ وارسی مرور دستی + fetch-back بایت‌دقیق بود.
 - چرخهٔ ۲۰۲۶-۱۲-۰۳ (شامگاهی — چرخهٔ ۳۶ چهاردهمین چرخهٔ متوالی): بدون باگ جدید.
   بازبینی عمیق روی HEAD `fd065b21` (telescrape.py = ۵,۰۴۲ خط / ۲۴۳,۸۸۰ بایت، blob `dffbaf3a` — بی‌تغییر از ۱۱-۲۵).
   بازخوانی متمرکز این چرخه: download/NB-06، scrape/resume/NB-38/state، Throttle/tg_call/NB-28، crypto بکاپ NB-12
