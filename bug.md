@@ -60,6 +60,23 @@
 
 ## باز نیست
 - چرخهٔ ۲۰۲۶-۱۲-۰۴ (چرخهٔ ۳۷ — پانزدهمین چرخهٔ متوالی): بدون باگ جدید.
+- چرخهٔ ۲۰۲۶-۱۲-۰۵ (چرخهٔ ۳۸ — شانزدهمین چرخهٔ متوالی): بدون باگ جدید.
+  بازبینی عمیق روی HEAD `5179ce64` (telescrape.py = ۵,۰۴۲ خط / ۲۴۳,۸۸۰ بایت، blob `dffbaf3a` — بی‌تغییر از ۱۱-۲۵).
+  بازخوانی متمرکز این چرخه: Throttle (jitter/rests/mult سقف ۴ و decay 0.95) و tg_call/NB-28
+  (سقف مستقل floods=6، attempt فقط با خطای واقعی)، crypto بکاپ NB-12 (bk_encrypt/bk_decrypt با AAD،
+  make_session_backup با snapshot اتمیک و chmod 0o600، restore_session_backup با جایگزینی اتمیک
+  و حفظ بکاپ در شکست، _session_ok هدر SQLite، backup_active گاردهای سه‌گانه)،
+  download/NB-06 (.part اتمیک، DiskLow/ENOSPC-EDQUOT، STALL، cancel در finally) و سرآغاز scrape/resume/state.
+  وارسی‌های ماشینی: اسکن except لخت / mutable defaults / نشت سکرت / U+FFFD / TODO /
+  os.system / pickle.load / verify=False بی‌یافته (تنها «XXXX2» خط ۲۰۰۲ = منفی‌ساز عمدی خودتست bk.badmagic)؛
+  شمارش eq = ۱۳۴ خام منهای ۲ تعریف def eq = دقیقاً موتور ۵۱ + وب ۸۱ (سازگار با COLAB.md و نوت‌بوک)؛
+  JSON نوت‌بوک معتبر (۱۰ سلول)؛ هم‌گامی preview.html با PAGE با diff واقعی تأیید (تنها هدر کامنت +
+  شیم mock-fetch + newline پایانی). کاندیدهای ردشدهٔ این چرخه: fallback مرئی _ask_pwd_hidden وقتی
+  getpass در دسترس نیست (عمدی و مستند NB-12 — رد)؛ except Exception گشاد در count_msgs با بازگشت None
+  (fallback محترمانهٔ طراحی — رد)؛ break پس از floods>=6 و سپس raise last (پس از ۶ صبر FloodWait
+  ادامهٔ بیهوده است — رد). **Zero new confirmed bugs → NO code changes per «حدس = باگ نیست».**
+  PROJECT_HANDOFF.txt دست‌نخورده؛ بدون ریلیز (CI ندارد). تسک بدون دسترسی به رایانهٔ Maral اجرا شد؛
+  محیط پایتون ندارد — `--selftest` اجرا نشد؛ وارسی مرور دستی + fetch-back بایت‌دقیق بود.
   بازبینی عمیق روی HEAD `aa8f8596` (telescrape.py = ۵,۰۴۲ خط / ۲۴۳,۸۸۰ بایت، blob `dffbaf3a` — بی‌تغییر از ۱۱-۲۵).
   بازخوانی متمرکز این چرخه: download/NB-06 (تلاش/FloodWait جدا، .part اتمیک، DiskLow، STALL)،
   _check_token/WB-11 (compare_digest + کوتاه‌سازی ۱۲۸ بایتی، پشتیبان ?t=) و PAGE_401/TUN،
