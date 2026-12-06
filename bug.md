@@ -59,6 +59,20 @@
   NB-22 با کامیت 0e44c20 — ایزوله‌سازی تست‌های gate). جزئیات در PROJECT_HANDOFF.txt.
 
 ## باز نیست
+- چرخهٔ ۲۰۲۶-۱۲-۰۶ (چرخهٔ ۳۹ — هفدهمین چرخهٔ متوالی): بدون باگ جدید.
+  بازبینی عمیق روی HEAD `6a00c81e` (telescrape.py = ۵,۰۴۲ خط / ۲۴۳,۸۸۰ بایت، blob `dffbaf3a` — بی‌تغییر از ۱۱-۲۵).
+  بازخوانی متمرکز این چرخه: make_zip/folder_for (فیلتر NB-07، P4-6 reuse)، get_creds/NB-15/NB-12، App/NB-24/NB-14
+  (chmod 0o700 سشن)، cli_main و مسیر CLI لاگین، api_settings/api_logout/NB-31، _res_payload/WEB-04 و شمارش تست.
+  وارسی‌های ماشینی: اسکن except لخت / mutable defaults / نشت سکرت / U+FFFD / TODO / os.system / pickle.load /
+  verify=False بی‌یافته (تنها «XXXX2» خط ۲۰۰۲ = منفی‌ساز عمدی خودتست bk.badmagic)؛
+  شمارش eq = ۱۳۴ خام منهای ۲ تعریف def eq = دقیقاً موتور ۵۱ + وب ۸۱ (سازگار با COLAB.md و نوت‌بوک)؛
+  bug.md سالم (۰ آیتم باز، tail حاضر). کاندیدهای ردشدهٔ این چرخه: انتخاب `sorted(...)[0]` در folder_for وقتی
+  چند پوشه با همان pid موجود است (رفتار مستند P4-6؛ رد)؛ `base = os.path.dirname(folder)` در make_zip
+  (folder همیشه زیرپوشهٔ exports است؛ رد)؛ chmod فقط روی session_dir در App.__init__ (پوشه‌های خروجی نیازی
+  به 0o700 ندارند؛ رد)؛ phone اختیاری در get_creds (طراحی NB-12؛ رد). **Zero new confirmed bugs →
+  NO code changes per «حدس = باگ نیست».** PROJECT_HANDOFF.txt دست‌نخورده؛ بدون ریلیز (CI ندارد).
+  تسک بدون دسترسی به رایانهٔ Maral اجرا شد؛ محیط پایتون ندارد — `--selftest` اجرا نشد؛
+  وارسی مرور دستی + fetch-back بایت‌دقیق بود.
 - چرخهٔ ۲۰۲۶-۱۲-۰۴ (چرخهٔ ۳۷ — پانزدهمین چرخهٔ متوالی): بدون باگ جدید.
 - چرخهٔ ۲۰۲۶-۱۲-۰۵ (چرخهٔ ۳۸ — شانزدهمین چرخهٔ متوالی): بدون باگ جدید.
   بازبینی عمیق روی HEAD `5179ce64` (telescrape.py = ۵,۰۴۲ خط / ۲۴۳,۸۸۰ بایت، blob `dffbaf3a` — بی‌تغییر از ۱۱-۲۵).
