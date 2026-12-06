@@ -59,6 +59,21 @@
   NB-22 با کامیت 0e44c20 — ایزوله‌سازی تست‌های gate). جزئیات در PROJECT_HANDOFF.txt.
 
 ## باز نیست
+- چرخهٔ ۲۰۲۶-۱۲-۰۶ (چرخهٔ ۴۰ — هجدهمین چرخهٔ متوالی): بدون باگ جدید.
+  بازبینی عمیق روی HEAD `418aded8` (telescrape.py = ۵,۰۴۲ خط / ۲۴۳,۸۸۰ بایت — بی‌تغییر از ۱۱-۲۵).
+  بازخوانی متمرکز این چرخه: PROFILES/Throttle (jitter + rest + decay mult)، tg_call/NB-28، download/NB-06
+  (سقف مستقل FloodWait، DiskLow، finally.cancel)، دروازهٔ دسترسی موج TUN (_access_gate/_access_remember،
+  compare_digest + کوکی HttpOnly)، _ensure و HAS_CRYPTO، رشته‌های fa/en لاگین. وارسی‌های ماشینی:
+  اسکن except لخت / mutable defaults / نشت سکرت / U+FFFD / TODO / eval-exec-pickle بی‌یافته
+  (تنها «XXXX2» خط ۲۰۰۲ = منفی‌ساز عمدی خودتست bk.badmagic؛ `__import__` خط ۵۵ = _ensure مشروع)؛
+  شمارش eq = ۱۳۴ خام منهای ۲ تعریف def eq = دقیقاً موتور ۵۱ + وب ۸۱ (سازگار با COLAB.md و نوت‌بوک)؛
+  telescrape.ipynb = JSON معتبر (۱۰ سلول)؛ هم‌گامی preview.html با PAGE با diff واقعی تأیید
+  (تنها هدر ۳ خطی + شیم mock-fetch + `"""` پایانی). لانچر COLAB سلول ۱ سالم (set -e + rm -f + cache-bust،
+  فیکس‌های NB-51/NB-21 پابرجا). کاندید بررسی‌شده و ردشدهٔ این چرخه: کوکی ts_key بدون Secure flag
+  (سرور HTTP تونل‌شده است؛ سِت Secure کوکی را در http می‌شکند؛ رد). کاندیدهای ردشدهٔ چرخه‌های قبل
+  همگی پابرجا هستند. **Zero new confirmed bugs → NO code changes per «حدس = باگ نیست».**
+  PROJECT_HANDOFF.txt دست‌نخورده؛ بدون ریلیز (CI ندارد). تسک بدون دسترسی به رایانهٔ Maral اجرا شد؛
+  محیط پایتون ندارد — `--selftest` اجرا نشد؛ وارسی مرور دستی + fetch-back بایت‌دقیق بود.
 - چرخهٔ ۲۰۲۶-۱۲-۰۶ (چرخهٔ ۳۹ — هفدهمین چرخهٔ متوالی): بدون باگ جدید.
   بازبینی عمیق روی HEAD `6a00c81e` (telescrape.py = ۵,۰۴۲ خط / ۲۴۳,۸۸۰ بایت، blob `dffbaf3a` — بی‌تغییر از ۱۱-۲۵).
   بازخوانی متمرکز این چرخه: make_zip/folder_for (فیلتر NB-07، P4-6 reuse)، get_creds/NB-15/NB-12، App/NB-24/NB-14
