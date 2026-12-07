@@ -59,6 +59,23 @@
   NB-22 با کامیت 0e44c20 — ایزوله‌سازی تست‌های gate). جزئیات در PROJECT_HANDOFF.txt.
 
 ## باز نیست
+- چرخهٔ ۲۰۲۶-۱۲-۰۷ (چرخهٔ ۴۱ — نوزدهمین چرخهٔ متوالی): بدون باگ جدید.
+  بازبینی عمیق روی HEAD `4b403fef` (telescrape.py = ۵,۰۴۲ خط / ۲۴۳,۸۸۰ بایت، blob `dffbaf3a` — بی‌تغییر از ۱۱-۲۵؛ bug.md = ۵۰,۸۲۹ بایت).
+  بازخوانی متمرکز این چرخه: هستهٔ اسکرپ (handle/author_of/kind/size-guards/NB-03، progress و state.json
+  هر پیام طبق NB-38، milestone ۲۵٪، zip_partial و مسیرهای interrupt)، download (NB-06، .part اتمیک،
+  0-byte file)، count_msgs، report/offer_download، settings_screen/NB-11/NB-13، login و _login_wait/NB-36،
+  make_client/app_main (بکاپ/legacy-import NB-12/NB-14)، colab_launch و main (NB-20/NB-21/پورت-پروب/WB-02)،
+  ماشین حالت لاگین وب (api_login_start/code/resend/2fa + NB-26/NB-30/NB-27/NB-46/NB-47/NB-48)،
+  تمام endpointهای WEB-04 (dialogs/resolve/chat/start/stop/progress/zip/zips/move/settings/logout)
+  و _selftest هر دو سوئیت. وارسی‌های ماشینی: اسکن except لخت / eval-exec-pickle / U+FFFD / TODO بی‌یافته؛
+  شمارش eq = ۱۳۴ خام منهای ۲ تعریف def eq = دقیقاً موتور ۵۱ + وب ۸۱؛ telescrape.ipynb = JSON معتبر
+  (۱۰ سلول، لانچر سلول ۱ با set -e + rm -f + cache-bust پابرجا)؛ هم‌گامی preview.html با PAGE با diff
+  واقعی تأیید (تنها هدر ۳ خطی + شیم mock-fetch + `"""` پایانی و خطوط خالی پس از آن). کاندید بررسی‌شده و
+  ردشدهٔ این چرخه: گارد `if r and os.path.exists(r)` در download برای فایل ۰بایتی (download_media حتی برای
+  فایل خالی path برمی‌گرداند؛ رشتهٔ path همیشه truthy است؛ کامنت درجا هم همین را می‌گوید؛ رد). کاندیدهای
+  ردشدهٔ چرخه‌های قبل همگی پابرجا هستند. **Zero new confirmed bugs → NO code changes per «حدس = باگ نیست».**
+  PROJECT_HANDOFF.txt دست‌نخورده؛ بدون ریلیز (CI ندارد). تسک بدون دسترسی به رایانهٔ Maral اجرا شد؛
+  محیط پایتون ندارد — `--selftest` اجرا نشد؛ وارسی مرور دستی + fetch-back بایت‌دقیق بود.
 - چرخهٔ ۲۰۲۶-۱۲-۰۶ (چرخهٔ ۴۰ — هجدهمین چرخهٔ متوالی): بدون باگ جدید.
   بازبینی عمیق روی HEAD `418aded8` (telescrape.py = ۵,۰۴۲ خط / ۲۴۳,۸۸۰ بایت — بی‌تغییر از ۱۱-۲۵).
   بازخوانی متمرکز این چرخه: PROFILES/Throttle (jitter + rest + decay mult)، tg_call/NB-28، download/NB-06
