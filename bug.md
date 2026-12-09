@@ -59,6 +59,26 @@
   NB-22 با کامیت 0e44c20 — ایزوله‌سازی تست‌های gate). جزئیات در PROJECT_HANDOFF.txt.
 
 ## باز نیست
+- چرخهٔ ۲۰۲۶-۱۲-۰۹ (چرخهٔ ۴۳ — بیست‌ویکمین چرخهٔ متوالی): بدون باگ جدید.
+  بازبینی عمیق روی HEAD `02894e07` (telescrape.py = ۵,۰۴۲ خط / ۲۴۳,۸۸۰ بایت، blob `dffbaf3a` — بی‌تغییر از ۱۱-۲۵؛ bug.md = ۵۵,۹۰۷ بایت).
+  بازخوانی متمرکز این چرخه: هستهٔ اسکرپ به‌صورت کامل (download با NB-06/سقف FloodWait/DiskLow/finally.cancel،
+  count_msgs، scrape با resume/P3-4 و NB-38 و NB-08 و milestone و zip_partial و فازهای WEB-02، report)،
+  مسیرهای منو/لاگین CLI (start_chat با NB-23، settings_screen با NB-11/13، _login_wait با NB-36،
+  login کامل با FloodWait/2FA) و main/لانچر وب (selftest‌ها، NB-42، TS_WEB_CHILD/NB-21، WB-02،
+  NB-20 probe پورت، دروازهٔ APP_TOKEN) + _finish_login (NB-39/47/48/WB-14) و _connect_and_flow (NB-27).
+  وارسی‌های ماشینی: اسکن except لخت / eval-exec-pickle / mutable-defaults / نشت سکرت / TODO / U+FFFD
+  بی‌یافته (تنها «XXXX2» خط ۲۰۰۲ = منفی‌ساز عمدی خودتست bk.badmagic)؛ شمارش eq = ۱۳۴ خام − ۲ تعریف =
+  موتور ۵۱ + وب ۸۱ (دقیقاً مطابق مستندات)؛ telescrape.ipynb = JSON معتبر (۱۰ سلول، صفر U+FFFD)؛
+  هم‌گامی preview.html با PAGE با diff واقعی تأیید (تنها هدر ۳ خطی + شیم mock-fetch ۱۸ خطی +
+  `</html>` پایانی؛ صفر تفاوت دیگر). کاندیدهای بررسی‌شده و ردشدهٔ این چرخه: returnِ False در download
+  برای نتیجهٔ None (مسیر استاندارد شکستِ نرم، خطا در err_lines ثبت می‌شود)، بلعیدن Exception در
+  count_msgs پس از ۳ تلاش (return None عمدی؛ هدر «?» نشان می‌دهد)، `if r and os.path.exists(r)`
+  (فایل ۰بایتی پس از انتقال کامل معتبر است — کامیت درجا). کاندیدهای ردشدهٔ چرخه‌های قبل همگی پابرجا.
+  **Zero new confirmed bugs → NO code changes per «حدس = باگ نیست».**
+  ⚠️ نگه‌داری: bug.md اکنون ~۵۸KB است — همچنان زیر سقف ~۶۰KB؛ اگر در چرخه‌های بعدی از سقف عبور کرد،
+  رکوردهای چرخه‌های قدیمی «باز نیست» به یک‌خطی فشرده شوند.
+  PROJECT_HANDOFF.txt دست‌نخورده؛ بدون ریلیز (CI ندارد). تسک بدون دسترسی به رایانهٔ Maral اجرا شد؛
+  محیط پایتون ندارد — `--selftest` اجرا نشد.
 - چرخهٔ ۲۰۲۶-۱۲-۰۸ (چرخهٔ ۴۲ — بیستمین چرخهٔ متوالی): بدون باگ جدید.
   بازبینی عمیق روی HEAD `10ec32f0` (telescrape.py = ۵,۰۴۲ خط / ۲۴۳,۸۸۰ بایت، blob `dffbaf3a` — بی‌تغییر از ۱۱-۲۵؛ bug.md = ۵۳,۲۴۰ بایت).
   بازخوانی متمرکز این چرخه: لایهٔ فرانت‌اند PAGE به‌صورت کامل (تم head-script با localStorage/matchMedia،
