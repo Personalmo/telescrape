@@ -59,6 +59,18 @@
   NB-22 با کامیت 0e44c20 — ایزوله‌سازی تست‌های gate). جزئیات در PROJECT_HANDOFF.txt.
 
 ## باز نیست
+- چرخهٔ ۲۰۲۶-۱۲-۱۳ (چرخهٔ ۴۵ — بیست‌وسومین چرخهٔ متوالی): بدون باگ جدید.
+  بازبینی عمیق روی HEAD `ff65bae3` (telescrape.py = ۵,۰۴۲ خط / ۲۴۳,۸۸۰ بایت، blob `dffbaf3a` — بی‌تغییر از ۱۱-۲۵؛ bug.md = ۵۷,۶۱۵ بایت).
+  بازخوانی متمرکز: Throttle/`tg_call` (NB-28: floods سهمیه تلاش را نمی‌سوزاند، is_disk_full)، ماژول کامل بکاپ رمزنگاری NB-12
+  (_bk_key PBKDF2، bk_encrypt/bk_decrypt AES-256-GCM با AAD، _session_ok، make_session_backup نوشتن اتمیک + پاک‌سازی finally، restore_session_backup، get_backup_password، backup_active)؛
+  make_zip/NB-07 و folder_for/P4-6؛ سه endpoint زیپ (api_zip/api_zips/api_zip_move با گارد _zip_path/NB-33/WB-10)؛
+  هلپرهای وب (_net_error، _bg_call، _to_int/_valid_api_id/_valid_hash، _zip_path/WEB-08، _safe_dest/UIUX-2).
+  وارسی‌های ماشینی: اسکن except لخت / eval-exec-pickle / mutable-defaults / نشت سکرت / TODO / U+FFFD بی‌یافته (تنها «XXXX2» خط ۲۰۰۲ = منفی‌ساز عمدی خودتست)؛
+  eq = موتور ۵۱ + وب ۸۱ (شمارش مستقل هر سکشن)؛ telescrape.ipynb = JSON معتبر (۱۰ سلول)؛
+  هم‌گامی preview.html با PAGE با diff واقعی خط‌دقیق (تنها هدر ۳ خطی + شیم ۱۸ خطی + newline — SYNC_OK)؛
+  sha1 محاسبه‌شدهٔ «blob 243880» محلی دقیقاً `dffbaf3a…` = blob ریموت — بی‌تغییری بایت‌به‌بایت ریاضی تأیید شد.
+  کاندید جدیدی تأیید نشد؛ کاندیدهای ردشدهٔ چرخه‌های قبل پابرجاست.
+  **Zero new confirmed bugs → NO code changes per «حدس = باگ نیست».** (نگهداری: bug.md ~۵۹KB — نزدیک سقف ~۶۰KB؛ چرخهٔ بعدی فشرده‌سازی رکوردهای پرحجم ۴۲/۴۳.)
 - چرخهٔ ۲۰۲۶-۱۲-۱۲ (چرخهٔ ۴۴ — بیست‌ودومین چرخهٔ متوالی): بدون باگ جدید.
   بازبینی عمیق روی HEAD `b852623f` (telescrape.py = ۵,۰۴۲ خط / ۲۴۳,۸۸۰ بایت، blob `dffbaf3a` — بی‌تغییر از ۱۱-۲۵؛ bug.md = ۵۵,۹۰۷ بایت).
   بازخوانی متمرکز: هدر/کانفیگ/PROFILES/strings، download کامل (NB-06: سقف floods، DiskLow دو نقطه، finally.cancel، os.replace پس از ۰بایتی)،
