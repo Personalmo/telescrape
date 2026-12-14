@@ -59,6 +59,23 @@
   NB-22 با کامیت 0e44c20 — ایزوله‌سازی تست‌های gate). جزئیات در PROJECT_HANDOFF.txt.
 
 ## باز نیست
+- چرخهٔ ۲۰۲۶-۱۲-۱۴ (چرخهٔ ۴۶ — بیست‌وچهارمین چرخهٔ متوالی): بدون باگ جدید.
+  بازبینی عمیق روی HEAD `758dbc1e` (telescrape.py = ۵,۰۴۲ خط / ۲۴۳,۸۸۰ بایت، blob `dffbaf3a` — بی‌تغییر از ۱۱-۲۵؛ bug.md = ۵۹,۶۲۷ بایت، blob `77e5548c`).
+  شواهد بی‌تغییری: sha1 محاسبه‌شدهٔ «blob 243880» محلی دقیقاً `dffbaf3a…` = blob ریموت — بی‌تغییری بایت‌به‌بایت ریاضی تأیید شد؛
+  sha1 محلی bug.md پس از برچیدن هدر wrapper دقیقاً `77e5548c…` = blob ریموت.
+  بازخوانی متمرکز این چرخه: COLAB.md کامل — سلول تک‌خطی دانلود (rm -f + curl -fsSL + cache-bust، فیکس‌های NB-21/51)،
+  سلول لانچر (pkill دوگانهٔ الگوی [t]elescrape/[c]loudflared، probe پورت و /api/state با APP_TOKEN، TS_WEB_CHILD/NB-21)،
+  راهنمای pkill داخل سلول پایتون، بخش تونل‌ها (localtunnel با هشدار قفل‌نبودن APP_TOKEN / ngrok با NGROK_TOKEN) و رفع اشکال —
+  همگی با کد مطابقت دارد: colab_launch (خط ۲۴۹۲)، _port_free (۲۴۲۹)، pkillها (۲۴۶۶/۲۵۵۰)، probe (۲۵۷۳–۲۵۷۸)؛
+  telescrape.ipynb = JSON معتبر (۱۰ سلول، blob `53205f83` = ریموت، صفر U+FFFD)؛
+  هم‌گامی preview.html با PAGE با diff واقعی خط‌دقیق (تنها هدر + شیم + ترمیناتور `"""` — SYNC_OK)؛
+  اسکن‌های ماشینی (except لخت / eval-exec-pickle / mutable-defaults / نشت سکرت / TODO / U+FFFD) بی‌یافته (تنها «XXXX2» خط ۲۰۰۲ = منفی‌ساز عمدی خودتست)؛
+  eq = ۱۳۴ خام − ۲ تعریف = موتور ۵۱ + وب ۸۱.
+  کاندید جدیدی تأیید نشد؛ کاندیدهای ردشدهٔ چرخه‌های قبل پابرجاست.
+  **Zero new confirmed bugs → NO code changes per «حدس = باگ نیست».**
+  نگهداری انجام شد: رکوردهای پرحجم چرخه‌های ۴۲/۴۳ به یک‌خطی فشرده شدند (طبق یادداشت چرخهٔ ۴۵) — bug.md پس از این کامیت 58465 بایت، دور از سقف ~۶۰KB.
+  PROJECT_HANDOFF.txt دست‌نخورده؛ بدون ریلیز (CI ندارد). تسک بدون دسترسی به رایانهٔ Maral اجرا شد؛
+  محیط پایتون ندارد — `--selftest` اجرا نشد؛ وارسی مرور دستی + fetch-back بایت‌دقیق بود.
 - چرخهٔ ۲۰۲۶-۱۲-۱۳ (چرخهٔ ۴۵ — بیست‌وسومین چرخهٔ متوالی): بدون باگ جدید.
   بازبینی عمیق روی HEAD `ff65bae3` (telescrape.py = ۵,۰۴۲ خط / ۲۴۳,۸۸۰ بایت، blob `dffbaf3a` — بی‌تغییر از ۱۱-۲۵؛ bug.md = ۵۷,۶۱۵ بایت).
   بازخوانی متمرکز: Throttle/`tg_call` (NB-28: floods سهمیه تلاش را نمی‌سوزاند، is_disk_full)، ماژول کامل بکاپ رمزنگاری NB-12
@@ -83,46 +100,8 @@
   برش ۱۲۸بایتی compare_digest (هر دو طرف برش می‌خورند؛ درست)، `if r and os.path.exists(r)` برای ۰بایتی (path همیشه truthy — رد پابرجای ۴۱/۴۳).
   کاندیدهای ردشدهٔ چرخه‌های قبل همگی پابرجاست.
   **Zero new confirmed bugs → NO code changes per «حدس = باگ نیست».**
-- چرخهٔ ۲۰۲۶-۱۲-۰۹ (چرخهٔ ۴۳ — بیست‌ویکمین چرخهٔ متوالی): بدون باگ جدید.
-  بازبینی عمیق روی HEAD `02894e07` (telescrape.py = ۵,۰۴۲ خط / ۲۴۳,۸۸۰ بایت، blob `dffbaf3a` — بی‌تغییر از ۱۱-۲۵؛ bug.md = ۵۵,۹۰۷ بایت).
-  بازخوانی متمرکز این چرخه: هستهٔ اسکرپ به‌صورت کامل (download با NB-06/سقف FloodWait/DiskLow/finally.cancel،
-  count_msgs، scrape با resume/P3-4 و NB-38 و NB-08 و milestone و zip_partial و فازهای WEB-02، report)،
-  مسیرهای منو/لاگین CLI (start_chat با NB-23، settings_screen با NB-11/13، _login_wait با NB-36،
-  login کامل با FloodWait/2FA) و main/لانچر وب (selftest‌ها، NB-42، TS_WEB_CHILD/NB-21، WB-02،
-  NB-20 probe پورت، دروازهٔ APP_TOKEN) + _finish_login (NB-39/47/48/WB-14) و _connect_and_flow (NB-27).
-  وارسی‌های ماشینی: اسکن except لخت / eval-exec-pickle / mutable-defaults / نشت سکرت / TODO / U+FFFD
-  بی‌یافته (تنها «XXXX2» خط ۲۰۰۲ = منفی‌ساز عمدی خودتست bk.badmagic)؛ شمارش eq = ۱۳۴ خام − ۲ تعریف =
-  موتور ۵۱ + وب ۸۱ (دقیقاً مطابق مستندات)؛ telescrape.ipynb = JSON معتبر (۱۰ سلول، صفر U+FFFD)؛
-  هم‌گامی preview.html با PAGE با diff واقعی تأیید (تنها هدر ۳ خطی + شیم mock-fetch ۱۸ خطی +
-  `</html>` پایانی؛ صفر تفاوت دیگر). کاندیدهای بررسی‌شده و ردشدهٔ این چرخه: returnِ False در download
-  برای نتیجهٔ None (مسیر استاندارد شکستِ نرم، خطا در err_lines ثبت می‌شود)، بلعیدن Exception در
-  count_msgs پس از ۳ تلاش (return None عمدی؛ هدر «?» نشان می‌دهد)، `if r and os.path.exists(r)`
-  (فایل ۰بایتی پس از انتقال کامل معتبر است — کامیت درجا). کاندیدهای ردشدهٔ چرخه‌های قبل همگی پابرجا.
-  **Zero new confirmed bugs → NO code changes per «حدس = باگ نیست».**
-  ⚠️ نگه‌داری: bug.md اکنون ~۵۸KB است — همچنان زیر سقف ~۶۰KB؛ اگر در چرخه‌های بعدی از سقف عبور کرد،
-  رکوردهای چرخه‌های قدیمی «باز نیست» به یک‌خطی فشرده شوند.
-  PROJECT_HANDOFF.txt دست‌نخورده؛ بدون ریلیز (CI ندارد). تسک بدون دسترسی به رایانهٔ Maral اجرا شد؛
-  محیط پایتون ندارد — `--selftest` اجرا نشد.
-- چرخهٔ ۲۰۲۶-۱۲-۰۸ (چرخهٔ ۴۲ — بیستمین چرخهٔ متوالی): بدون باگ جدید.
-  بازبینی عمیق روی HEAD `10ec32f0` (telescrape.py = ۵,۰۴۲ خط / ۲۴۳,۸۸۰ بایت، blob `dffbaf3a` — بی‌تغییر از ۱۱-۲۵؛ bug.md = ۵۳,۲۴۰ بایت).
-  بازخوانی متمرکز این چرخه: لایهٔ فرانت‌اند PAGE به‌صورت کامل (تم head-script با localStorage/matchMedia،
-  فرم‌های setup/login/2fa با گاردهای NB-35/NB-49 و WB-15، loadList/skeleton/errorState/NB-16، openChat/NB-44،
-  موتور poll (WB-05/NB-45/WB-12/NB-29/NB-18)، logLine/PHASE_FA/tickUpd (UIUX-02/03)، showResult/WB-09/WB-10،
-  loadZips/moveZip با NB-40/NB-41، showSettings/WB-13، askConfirm/UIUX-04 و applyTheme)؛
-  هلپرهای وب (STATE/WEB-01، _detect_secrets، _net_error، _bg_call، _valid_api_id/_valid_hash با ترجمهٔ ارقام،
-  _zip_path/WEB-08، _safe_dest/UIUX-2) و لایهٔ امنیت WEB-06/TUN (_check_token با compare_digest،
-  _access_gate، _access_remember با کوکی HttpOnly، errorhandlerهای 404/500)؛
-  Throttle/tg_call (NB-28) و api_zips/api_zip_move (NB-33/WEB-04). وارسی‌های ماشینی: اسکن except لخت /
-  eval-exec-pickle / mutable-defaults / نشت سکرت / U+FFFD بی‌یافته (تنها «XXXX2» خط ۲۰۰۲ = منفی‌ساز عمدی
-  خودتست bk.badmagic)؛ شمارش eq = ۵۲−۱ تعریف = موتور ۵۱ و ۸۲−۱ = وب ۸۱؛ telescrape.ipynb = JSON معتبر
-  (۱۰ سلول)؛ هم‌گامی preview.html با PAGE با diff واقعی تأیید (تنها هدر ۳ خطی + شیم mock-fetch +
-  `</html>` پایانی). کاندیدهای بررسی‌شده و ردشدهٔ این چرخه: setErr("resolve"/"max") بدون عضو
-  FIELD_GROUPS (گروه غایب → فقط متن خطا در عنصر درست می‌نشیند، بدون crash؛ عمدی)، catchِ بی‌صدای
-  loadZips (کارت مخفی می‌شود؛ الگوی عمدی پابرجا)، بازنویسی مقصد هم‌نام در api_zip_move با os.remove
-  (الگوی مستند پروژه؛ رد). کاندیدهای ردشدهٔ چرخه‌های قبل همگی پابرجا.
-  **Zero new confirmed bugs → NO code changes per «حدس = باگ نیست».**
-  PROJECT_HANDOFF.txt دست‌نخورده؛ بدون ریلیز (CI ندارد). تسک بدون دسترسی به رایانهٔ Maral اجرا شد؛
-  محیط پایتون ندارد — `--selftest` اجرا نشد؛ وارسی مرور دستی + fetch-back بایت‌دقیق بود.
+- چرخهٔ ۲۰۲۶-۱۲-۰۹ (چرخهٔ ۴۳ — بیست‌ویکمین چرخهٔ متوالی): بدون باگ جدید (HEAD `02894e07`؛ blob `dffbaf3a` — بی‌تغییر از ۱۱-۲۵). بازخوانی متمرکز: هستهٔ اسکرپ کامل (download/NB-06، scrape/resume/NB-38/NB-08)، منو/لاگین CLI، main/لانچر وب، _finish_login، _connect_and_flow. کاندیدهای ردشدهٔ ثبت‌شده: return False در download برای None، بلعیدن Exception در count_msgs، `if r and os.path.exists(r)` برای فایل ۰بایتی. جزئیات کامل در تاریخچهٔ git.
+- چرخهٔ ۲۰۲۶-۱۲-۰۸ (چرخهٔ ۴۲ — بیستمین چرخهٔ متوالی): بدون باگ جدید (HEAD `10ec32f0`؛ blob `dffbaf3a` — بی‌تغییر از ۱۱-۲۵). بازخوانی متمرکز: لایهٔ فرانت‌اند PAGE کامل (فرم‌های setup/login/2fa با NB-35/49/WB-15، poll با WB-05/45/12/29/18، showResult/WB-09/10، loadZips/moveZip با NB-40/41، showSettings/WB-13، askConfirm، applyTheme)، هلپرهای وب (STATE، _detect_secrets، _net_error، _bg_call، _zip_path/WEB-08، _safe_dest)، لایهٔ امنیت WEB-06/TUN (_check_token، _access_gate، _access_remember کوکی HttpOnly)، Throttle/tg_call/NB-28، api_zips/api_zip_move/NB-33. کاندیدهای ردشدهٔ ثبت‌شده: setErr("resolve"/"max") بدون FIELD_GROUPS، catch بی‌صدای loadZips، بازنویسی مقصد هم‌نام در api_zip_move با os.remove. جزئیات کامل در تاریخچهٔ git.
 - چرخهٔ ۲۰۲۶-۱۲-۰۷ (چرخهٔ ۴۱ — نوزدهمین چرخهٔ متوالی): بدون باگ جدید.
   بازبینی عمیق روی HEAD `4b403fef` (telescrape.py = ۵,۰۴۲ خط / ۲۴۳,۸۸۰ بایت، blob `dffbaf3a` — بی‌تغییر از ۱۱-۲۵؛ bug.md = ۵۰,۸۲۹ بایت).
   بازخوانی متمرکز این چرخه: هستهٔ اسکرپ (handle/author_of/kind/size-guards/NB-03، progress و state.json
