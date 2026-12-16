@@ -59,6 +59,17 @@
   NB-22 با کامیت 0e44c20 — ایزوله‌سازی تست‌های gate). جزئیات در PROJECT_HANDOFF.txt.
 
 ## باز نیست
+- چرخهٔ ۲۰۲۶-۱۲-۱۶ (چرخهٔ ۴۹ — بیست‌وهشتمین چرخهٔ متوالی): بدون باگ جدید.
+  بازبینی عمیق روی HEAD `63e9f533` (telescrape.py = ۵,۰۴۲ خط / ۲۴۳,۸۸۰ بایت، blob `dffbaf3a` — بی‌تغییر از ۱۱-۲۵؛ bug.md = ۵۷,۹۰۳ بایت، blob `d1ae647a` = ریموت).
+  شواهد بی‌تغییری: git-blob-sha محلی هر سه فایل (هدر `blob <size>\0` + محتوا) دقیقاً = blob ریموت — بی‌تغییری بایت‌به‌بایت ریاضی تأیید شد.
+  بازخوانی متمرکز این چرخه: بک‌گراند-لوپ/run/nap/STOP (فاز مکث و قطع)، Throttle کامل + tg_call/NB-28، منو/تنظیمات CLI (start_chat/NB-23، settings_screen/NB-11/13)، login + _login_wait/NB-36، make_client، _cleanup_previous_session، _get_me/NB-09.
+  هم‌گامی preview.html با PAGE با diff واقعی خط‌دقیق (تنها ترمیناتور `"""` + newline پایانی — SYNC_OK)؛ telescrape.ipynb = JSON معتبر (۱۰ سلول، صفر U+FFFD)؛ COLAB.md سازگار با لانچر.
+  وارسی‌های ماشینی: اسکن except لخت / eval-exec-pickle / mutable-defaults / U+FFFD / TODO بی‌یافته (تنها «XXXX2» خط ۲۰۰۲ = منفی‌ساز عمدی خودتست bk.badmagic)؛ eq = ۱۳۴ خام − ۲ تعریف = موتور ۵۱ + وب ۸۱.
+  کاندید جدیدی تأیید نشد؛ کاندیدهای ردشدهٔ چرخه‌های قبل پابرجاست.
+  **Zero new confirmed bugs → NO code changes per «حدس = باگ نیست».**
+  نگهداری: رکوردهای پرحجم چرخه‌های ۴۱/۴۴ به یک‌خطی فشرده شدند (پیشگیری از عبور از سقف ~۶۰KB).
+  PROJECT_HANDOFF.txt دست‌نخورده؛ بدون ریلیز (CI ندارد). تسک بدون دسترسی به رایانهٔ Maral اجرا شد؛
+  محیط پایتون ندارد — `--selftest` اجرا نشد؛ وارسی مرور دستی + fetch-back بایت‌دقیق بود.
 - چرخهٔ ۲۰۲۶-۱۲-۱۶ (چرخهٔ ۴۸ — بیست‌وهفتمین چرخهٔ متوالی): بدون باگ جدید.
   بازبینی عمیق روی HEAD `30a40c51` (telescrape.py = ۵,۰۴۲ خط / ۲۴۳,۸۸۰ بایت، blob `dffbaf3a` — بی‌تغییر از ۱۱-۲۵؛ bug.md = ۶۰,۲۴۹ بایت، blob `04e01f4c` = ریموت).
   شواهد بی‌تغییری: git-blob-sha محلی هر دو فایل (هدر `blob <size>\0` + محتوا) دقیقاً = blob ریموت — بی‌تغییری بایت‌به‌بایت ریاضی تأیید شد.
@@ -83,32 +94,10 @@
   blob-sha محاسبه‌شدهٔ محلی دقیقاً `dffbaf3a…` = ریموت — بی‌تغییری بایت‌به‌بایت ریاضی تأیید شد.
   کاندید جدیدی تأیید نشد؛ کاندیدهای ردشدهٔ چرخه‌های قبل پابرجاست.
   **Zero new confirmed bugs → NO code changes per «حدس = باگ نیست».**
-- چرخهٔ ۲۰۲۶-۱۲-۱۲ (چرخهٔ ۴۴ — بیست‌ودومین چرخهٔ متوالی): بدون باگ جدید.
-  بازبینی عمیق روی HEAD `b852623f` (telescrape.py = ۵,۰۴۲ خط / ۲۴۳,۸۸۰ بایت، blob `dffbaf3a` — بی‌تغییر از ۱۱-۲۵؛ bug.md = ۵۵,۹۰۷ بایت).
-  بازخوانی متمرکز: هدر/کانفیگ/PROFILES، download کامل/NB-06، دروازهٔ TUN (_check_token، _access_gate، کوکی HttpOnly، 404/500 بدون leak) و _selftest وب.
-  وارسی‌های ماشینی: اسکن‌های استاندارد بی‌یافته؛ eq = موتور ۵۱ + وب ۸۱؛ نوت‌بوک JSON معتبر؛ هم‌گامی preview.html با PAGE؛ blob-sha ریاضی تأیید شد.
-  کاندیدهای ردشدهٔ این چرخه: کوکی ts_key بدون Secure (سرور HTTP تونل‌شده؛ Secure کوکی را می‌شکند)، پشتیبان `?t=` در _check_token (طراحی WB-09)،
-  برش ۱۲۸بایتی compare_digest (هر دو طرف برش می‌خورند؛ درست)، `if r and os.path.exists(r)` برای ۰بایتی (path همیشه truthy — رد پابرجای ۴۱/۴۳).
-  **Zero new confirmed bugs → NO code changes per «حدس = باگ نیست».**
+- چرخهٔ ۲۰۲۶-۱۲-۱۲ (چرخهٔ ۴۴ — بیست‌ودومین چرخهٔ متوالی): بدون باگ جدید (HEAD `b852623f`؛ blob `dffbaf3a`). بازخوانی متمرکز: هدر/کانفیگ/PROFILES، download/NB-06، دروازهٔ TUN (_check_token/gate/کوکی HttpOnly)، _selftest وب. کاندیدهای ردشدهٔ ثبت‌شده: کوکی ts_key بدون Secure، پشتیبان ?t= (WB-09)، برش ۱۲۸بایتی compare_digest، گارد ۰بایتی download. جزئیات کامل در تاریخچهٔ git.
 - چرخهٔ ۲۰۲۶-۱۲-۰۹ (چرخهٔ ۴۳ — بیست‌ویکمین چرخهٔ متوالی): بدون باگ جدید (HEAD `02894e07`؛ blob `dffbaf3a` — بی‌تغییر از ۱۱-۲۵). بازخوانی متمرکز: هستهٔ اسکرپ کامل (download/NB-06، scrape/resume/NB-38/NB-08)، منو/لاگین CLI، main/لانچر وب، _finish_login، _connect_and_flow. کاندیدهای ردشدهٔ ثبت‌شده: return False در download برای None، بلعیدن Exception در count_msgs، `if r and os.path.exists(r)` برای فایل ۰بایتی. جزئیات کامل در تاریخچهٔ git.
 - چرخهٔ ۲۰۲۶-۱۲-۰۸ (چرخهٔ ۴۲ — بیستمین چرخهٔ متوالی): بدون باگ جدید (HEAD `10ec32f0`؛ blob `dffbaf3a` — بی‌تغییر از ۱۱-۲۵). بازخوانی متمرکز: لایهٔ فرانت‌اند PAGE کامل (فرم‌های setup/login/2fa با NB-35/49/WB-15، poll با WB-05/45/12/29/18، showResult/WB-09/10، loadZips/moveZip با NB-40/41، showSettings/WB-13، askConfirm، applyTheme)، هلپرهای وب (STATE، _detect_secrets، _net_error، _bg_call، _zip_path/WEB-08، _safe_dest)، لایهٔ امنیت WEB-06/TUN (_check_token، _access_gate، _access_remember کوکی HttpOnly)، Throttle/tg_call/NB-28، api_zips/api_zip_move/NB-33. کاندیدهای ردشدهٔ ثبت‌شده: setErr("resolve"/"max") بدون FIELD_GROUPS، catch بی‌صدای loadZips، بازنویسی مقصد هم‌نام در api_zip_move با os.remove. جزئیات کامل در تاریخچهٔ git.
-- چرخهٔ ۲۰۲۶-۱۲-۰۷ (چرخهٔ ۴۱ — نوزدهمین چرخهٔ متوالی): بدون باگ جدید.
-  بازبینی عمیق روی HEAD `4b403fef` (telescrape.py = ۵,۰۴۲ خط / ۲۴۳,۸۸۰ بایت، blob `dffbaf3a` — بی‌تغییر از ۱۱-۲۵؛ bug.md = ۵۰,۸۲۹ بایت).
-  بازخوانی متمرکز این چرخه: هستهٔ اسکرپ (handle/author_of/kind/size-guards/NB-03، progress و state.json
-  هر پیام طبق NB-38، milestone ۲۵٪، zip_partial و مسیرهای interrupt)، download (NB-06، .part اتمیک،
-  0-byte file)، count_msgs، report/offer_download، settings_screen/NB-11/NB-13، login و _login_wait/NB-36،
-  make_client/app_main (بکاپ/legacy-import NB-12/NB-14)، colab_launch و main (NB-20/NB-21/پورت-پروب/WB-02)،
-  ماشین حالت لاگین وب (api_login_start/code/resend/2fa + NB-26/NB-30/NB-27/NB-46/NB-47/NB-48)،
-  تمام endpointهای WEB-04 (dialogs/resolve/chat/start/stop/progress/zip/zips/move/settings/logout)
-  و _selftest هر دو سوئیت. وارسی‌های ماشینی: اسکن except لخت / eval-exec-pickle / U+FFFD / TODO بی‌یافته؛
-  شمارش eq = ۱۳۴ خام منهای ۲ تعریف def eq = دقیقاً موتور ۵۱ + وب ۸۱؛ telescrape.ipynb = JSON معتبر
-  (۱۰ سلول، لانچر سلول ۱ با set -e + rm -f + cache-bust پابرجا)؛ هم‌گامی preview.html با PAGE با diff
-  واقعی تأیید (تنها هدر ۳ خطی + شیم mock-fetch + `"""` پایانی و خطوط خالی پس از آن). کاندید بررسی‌شده و
-  ردشدهٔ این چرخه: گارد `if r and os.path.exists(r)` در download برای فایل ۰بایتی (download_media حتی برای
-  فایل خالی path برمی‌گرداند؛ رشتهٔ path همیشه truthy است؛ کامنت درجا هم همین را می‌گوید؛ رد). کاندیدهای
-  ردشدهٔ چرخه‌های قبل همگی پابرجا هستند. **Zero new confirmed bugs → NO code changes per «حدس = باگ نیست».**
-  PROJECT_HANDOFF.txt دست‌نخورده؛ بدون ریلیز (CI ندارد). تسک بدون دسترسی به رایانهٔ Maral اجرا شد؛
-  محیط پایتون ندارد — `--selftest` اجرا نشد؛ وارسی مرور دستی + fetch-back بایت‌دقیق بود.
+- چرخهٔ ۲۰۲۶-۱۲-۰۷ (چرخهٔ ۴۱ — نوزدهمین چرخهٔ متوالی): بدون باگ جدید (HEAD `4b403fef`؛ blob `dffbaf3a`). بازخوانی متمرکز: هستهٔ اسکرپ کامل (handle/NB-03، progress/state.json/NB-38، milestone، zip_partial)، download/NB-06، count_msgs، report/offer_download، settings_screen/NB-11/13، login/NB-36، make_client/app_main/NB-12/14، colab_launch/main/NB-20/21/WB-02، ماشین حالت لاگین وب (NB-26/30/27/46/47/48)، تمام endpointهای WEB-04 و _selftest هر دو سوئیت. کاندید ردشدهٔ ثبت‌شده: گارد `if r and os.path.exists(r)` در download برای فایل ۰بایتی (path همیشه truthy — کامنت درجا). جزئیات کامل در تاریخچهٔ git.
 - چرخهٔ ۲۰۲۶-۱۲-۰۶ (چرخهٔ ۴۰ — هجدهمین چرخهٔ متوالی): بدون باگ جدید (HEAD `418aded8`؛ blob `dffbaf3a` — بی‌تغییر از ۱۱-۲۵). کاندید ردشدهٔ ثبت‌شده: کوکی ts_key بدون Secure flag (سرور HTTP تونل‌شده؛ سِت Secure کوکی را در http می‌شکند). جزئیات کامل در تاریخچهٔ git.
 - چرخهٔ ۲۰۲۶-۱۲-۰۶ (چرخهٔ ۳۹ — هفدهمین چرخهٔ متوالی): بدون باگ جدید (HEAD `6a00c81e`؛ blob `dffbaf3a` — بی‌تغییر از ۱۱-۲۵). کاندیدهای ردشدهٔ ثبت‌شده: `sorted(...)[0]` در folder_for (رفتار مستند P4-6)، `base = os.path.dirname(folder)` در make_zip، chmod فقط روی session_dir، phone اختیاری در get_creds (طراحی NB-12). جزئیات کامل در تاریخچهٔ git.
 - چرخهٔ ۲۰۲۶-۱۲-۰۴ (چرخهٔ ۳۷ — پانزدهمین چرخهٔ متوالی): بدون باگ جدید.
