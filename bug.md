@@ -59,6 +59,16 @@
   NB-22 با کامیت 0e44c20 — ایزوله‌سازی تست‌های gate). جزئیات در PROJECT_HANDOFF.txt.
 
 ## باز نیست
+- چرخهٔ ۲۰۲۶-۱۲-۱۸ (چرخهٔ ۵۱ — سی‌امین چرخهٔ متوالی): بدون باگ جدید.
+  بازبینی عمیق روی HEAD `9a4c510f` (telescrape.py = ۵,۰۴۲ خط / ۲۴۳,۸۸۰ بایت، blob `dffbaf3a` — بی‌تغییر از ۱۱-۲۵؛ bug.md = ۵۹,۰۷۴ بایت، blob `ac6f7ff3` = ریموت).
+  شواهد بی‌تغییری: git-blob-sha محلی هر دو فایل (هدر `blob <size>\0` + محتوا) دقیقاً = blob ریموت — بی‌تغییری بایت‌به‌بایت ریاضی تأیید شد.
+  بازخوانی متمرکز این چرخه: فرانت PAGE کامل (تم head-script، فرم‌های setup/login/2fa با WB-15/NB-35، loadList/NB-16، openChat/NB-44، موتور poll با WB-05/12/NB-45/25/29/18، logLine/PHASE_FA/tickUpd، showResult/WB-09/10، loadZips/moveZip با NB-40/41، showSettings/WB-13، askConfirm/UIUX-04، applyTheme) + کلاس App کامل (NB-24/14، save_settings، مسیرهای session/backup، cleanup_legacy/NB-15) + ماشین حالت لاگین وب (api_login_start/NB-12/30/31/26/27، code/2fa/resend با NB-46/WB-07، _finish_login/NB-39/47/48، _connect_and_flow/WB-14، _res_payload/WEB-08، _job_payload/WB-14) — همگی سالم.
+  وارسی‌های ماشینی: اسکن except لخت / eval-exec-pickle / mutable-defaults / U+FFFD / نشانه‌های سکرت بی‌یافته (تنها «XXXX2» خط ۲۰۰۲ = منفی‌ساز عمدی خودتست bk.badmagic)؛ eq = ۱۳۲ = موتور ۵۱ + وب ۸۱؛ blobهای نوت‌بوک `53205f83` و COLAB.md `32d5cd38` بی‌تغییر؛ هم‌گامی preview.html با PAGE با diff واقعی (هدر ۳ خطی + شیم ۱۸ خطی — SYNC_OK).
+  کاندید جدیدی تأیید نشد؛ کاندیدهای ردشدهٔ چرخه‌های قبل پابرجاست.
+  **Zero new confirmed bugs → NO code changes per «حدس = باگ نیست».**
+  نگهداری: رکوردهای پرحجم چرخه‌های ۴۸/۴۹ به یک‌خطی فشرده شدند (bug.md نزدیک سقف ~۶۰KB بود).
+  PROJECT_HANDOFF.txt دست‌نخورده؛ بدون ریلیز (CI ندارد). تسک بدون دسترسی به رایانهٔ Maral اجرا شد؛
+  محیط پایتون ندارد — `--selftest` اجرا نشد؛ وارسی مرور دستی + fetch-back بایت‌دقیق بود.
 - چرخهٔ ۲۰۲۶-۱۲-۱۷ (چرخهٔ ۵۰ — بیست‌ونهمین چرخهٔ متوالی): بدون باگ جدید.
   بازبینی عمیق روی HEAD `b0e94f24` (telescrape.py = ۵,۰۴۲ خط / ۲۴۳,۸۸۰ بایت، blob `dffbaf3a` — بی‌تغییر از ۱۱-۲۵؛ bug.md = ۵۷,۶۷۶ بایت، blob `e44108ec` = ریموت).
   شواهد بی‌تغییری: git-blob-sha محلی telescrape.py (هدر `blob <size>\0` + محتوا) دقیقاً = blob ریموت — بی‌تغییری بایت‌به‌بایت ریاضی تأیید شد.
@@ -68,28 +78,8 @@
   **Zero new confirmed bugs → NO code changes per «حدس = باگ نیست».**
   PROJECT_HANDOFF.txt دست‌نخورده؛ بدون ریلیز (CI ندارد). تسک بدون دسترسی به رایانهٔ Maral اجرا شد؛
   محیط پایتون ندارد — `--selftest` اجرا نشد؛ وارسی مرور دستی + fetch-back بایت‌دقیق بود.
-- چرخهٔ ۲۰۲۶-۱۲-۱۶ (چرخهٔ ۴۹ — بیست‌وهشتمین چرخهٔ متوالی): بدون باگ جدید.
-  بازبینی عمیق روی HEAD `63e9f533` (telescrape.py = ۵,۰۴۲ خط / ۲۴۳,۸۸۰ بایت، blob `dffbaf3a` — بی‌تغییر از ۱۱-۲۵؛ bug.md = ۵۷,۹۰۳ بایت، blob `d1ae647a` = ریموت).
-  شواهد بی‌تغییری: git-blob-sha محلی هر سه فایل (هدر `blob <size>\0` + محتوا) دقیقاً = blob ریموت — بی‌تغییری بایت‌به‌بایت ریاضی تأیید شد.
-  بازخوانی متمرکز این چرخه: بک‌گراند-لوپ/run/nap/STOP (فاز مکث و قطع)، Throttle کامل + tg_call/NB-28، منو/تنظیمات CLI (start_chat/NB-23، settings_screen/NB-11/13)، login + _login_wait/NB-36، make_client، _cleanup_previous_session، _get_me/NB-09.
-  هم‌گامی preview.html با PAGE با diff واقعی خط‌دقیق (تنها ترمیناتور `"""` + newline پایانی — SYNC_OK)؛ telescrape.ipynb = JSON معتبر (۱۰ سلول، صفر U+FFFD)؛ COLAB.md سازگار با لانچر.
-  وارسی‌های ماشینی: اسکن except لخت / eval-exec-pickle / mutable-defaults / U+FFFD / TODO بی‌یافته (تنها «XXXX2» خط ۲۰۰۲ = منفی‌ساز عمدی خودتست bk.badmagic)؛ eq = ۱۳۴ خام − ۲ تعریف = موتور ۵۱ + وب ۸۱.
-  کاندید جدیدی تأیید نشد؛ کاندیدهای ردشدهٔ چرخه‌های قبل پابرجاست.
-  **Zero new confirmed bugs → NO code changes per «حدس = باگ نیست».**
-  نگهداری: رکوردهای پرحجم چرخه‌های ۴۱/۴۴ به یک‌خطی فشرده شدند (پیشگیری از عبور از سقف ~۶۰KB).
-  PROJECT_HANDOFF.txt دست‌نخورده؛ بدون ریلیز (CI ندارد). تسک بدون دسترسی به رایانهٔ Maral اجرا شد؛
-  محیط پایتون ندارد — `--selftest` اجرا نشد؛ وارسی مرور دستی + fetch-back بایت‌دقیق بود.
-- چرخهٔ ۲۰۲۶-۱۲-۱۶ (چرخهٔ ۴۸ — بیست‌وهفتمین چرخهٔ متوالی): بدون باگ جدید.
-  بازبینی عمیق روی HEAD `30a40c51` (telescrape.py = ۵,۰۴۲ خط / ۲۴۳,۸۸۰ بایت، blob `dffbaf3a` — بی‌تغییر از ۱۱-۲۵؛ bug.md = ۶۰,۲۴۹ بایت، blob `04e01f4c` = ریموت).
-  شواهد بی‌تغییری: git-blob-sha محلی هر دو فایل (هدر `blob <size>\0` + محتوا) دقیقاً = blob ریموت — بی‌تغییری بایت‌به‌بایت ریاضی تأیید شد.
-  بازخوانی متمرکز این چرخه: Throttle/tg_call/NB-28؛ ماژول بکاپ رمزنگاری NB-12 کامل (bk_encrypt/decrypt با AAD + BK_MAGIC، _session_ok، _ask_pwd_hidden، get_backup_password، make_session_backup اتمیک با finally پاک‌سازی، restore_session_backup، backup_active)؛ get_creds/NB-12؛ App/NB-24/NB-14؛ download/NB-06 (DiskLow، STALL، finally.cancel، os.replace پس از ۰بایتی)؛ سرآغاز scrape/resume/NB-38؛ _finish_login (NB-39/47/48/WB-14)؛ colab_launch (TUN/UIUX-2/NB-15).
-  هم‌گامی preview.html با PAGE با diff واقعی خط‌دقیق (تنها هدر + شیم ۱۸ خطی + ترمیناتور `"""` — SYNC_OK)؛ telescrape.ipynb = JSON معتبر (۱۰ سلول، صفر U+FFFD)؛ COLAB.md سازگار با لانچر.
-  وارسی‌های ماشینی: اسکن except لخت / eval-exec-pickle / mutable-defaults / U+FFFD / TODO بی‌یافته (تنها «XXXX2» خط ۲۰۰۲ = منفی‌ساز عمدی خودتست bk.badmagic)؛ eq = ۱۳۴ خام − ۲ تعریف = موتور ۵۱ + وب ۸۱.
-  کاندید جدیدی تأیید نشد؛ کاندیدهای ردشدهٔ چرخه‌های قبل پابرجاست.
-  **Zero new confirmed bugs → NO code changes per «حدس = باگ نیست».**
-  نگهداری: رکوردهای پرحجم چرخه‌های ۴۶/۴۷ به یک‌خطی فشرده شدند (bug.md در سقف ~۶۰KB بود).
-  PROJECT_HANDOFF.txt دست‌نخورده؛ بدون ریلیز (CI ندارد). تسک بدون دسترسی به رایانهٔ Maral اجرا شد؛
-  محیط پایتون ندارد — `--selftest` اجرا نشد؛ وارسی مرور دستی + fetch-back بایت‌دقیق بود.
+- چرخهٔ ۲۰۲۶-۱۲-۱۶ (چرخهٔ ۴۹ — بیست‌وهشتمین چرخهٔ متوالی): بدون باگ جدید (HEAD `63e9f533`؛ blob `dffbaf3a`). بازخوانی بک‌گراند-لوپ/Throttle/منوهای CLI/login؛ فشرده‌سازی رکوردهای ۴۱/۴۴.
+- چرخهٔ ۲۰۲۶-۱۲-۱۶ (چرخهٔ ۴۸ — بیست‌وهفتمین چرخهٔ متوالی): بدون باگ جدید (HEAD `30a40c51`؛ blob `dffbaf3a`). بازخوانی بکاپ رمزنگاری NB-12/_finish_login/download؛ فشرده‌سازی رکوردهای ۴۶/۴۷.
 - چرخهٔ ۲۰۲۶-۱۲-۱۴ (چرخهٔ ۴۷ — بیست‌وششمین چرخهٔ متوالی): بدون باگ جدید (HEAD `d1870598`؛ blob `dffbaf3a`).
   بازخوانی متمرکز: هستهٔ فایل/انتخاب، لایهٔ انتخاب CLI، گاردهای وب (_zip_path/_safe_dest)، api_zip_move، api_settings_post/WB-04، api_logout/WB-03؛ Zero new bugs.
   ⚠️ درس فرایندی (کلاس NB-52): پوش اول bug.md بریده شد و پوش دوم متن base64 را نوشت — با کامیت‌های `180492fa`→`7608fbf7`→`dfe0d80c` ترمیم شد (blob نهایی `67baf46d`)؛ قاعده: bug.md متنِ خام پوش شود، نه base64؛ و طول ریموت همیشه پس از پوش چک شود. جزئیات کامل در تاریخچهٔ git.
