@@ -56,6 +56,11 @@
 
 ## بسته‌شده‌ها (خلاصه)
 - NB-1 … NB-22: همه بسته شدند (آخرین‌ها: NB-20/21 تایید کاربر ۲۰۲۶-۱۰-۲۸؛
+- چرخهٔ ۲۰۲۶-۱۲-۲۳ (چرخهٔ ۵۶ — سی‌وششمین چرخهٔ متوالی): بدون باگ جدید.
+  شواهد بی‌تغییری ریاضی: HEAD `131b8f53` (docs چرخهٔ ۵۵)؛ telescrape.py = ۵,۰۴۲ خط / ۲۴۳,۸۸۰ بایت، blob `dffbaf3a` (بی‌تغییر از ۱۱-۲۵)؛ bug.md = ۳۰,۶۲۳ بایت، blob `37e1cc7a` = ریموت؛ نوت‌بوک = ۷,۰۳۸ بایت، blob `53205f83` = ریموت؛ preview `59ee3c43` و COLAB.md `32d5cd38` و PROJECT_HANDOFF.txt `a6dffaa2` بی‌تغییر.
+  بازخوانی متمرکز این چرخه (نواحی متفاوت از ۵۳–۵۵): سکشن‌های کامل strings fa/en (هم‌ارزی کلیدها ماشینی ۸۹/۸۹ — STRINGS_PARITY_OK) و پیام‌های دوزبانهٔ وب W (۵۶/۵۶ — W_PARITY_OK)، bg loop/run (stoppable/STOP/finally) + nap + Throttle کامل + tg_call/NB-28 + is_disk_full، هلپرهای فایل (sanitize/load_json/save_json اتمیک/_rm/_chmod/build_link/fmt_date/_write_sidecar/safe_ext/NB-15/classify/make_zip/NB-07/folder_for/P4-6) — همگی سالم. هم‌گامی preview.html با PAGE با diff واقعی خط‌دقیق (هدر + شیم + ترمیناتور — PAGE_PREVIEW_SYNC_OK).
+  اسکن‌های ماشینی بی‌یافته: except لخت صفر، U+FFFD صفر، سکرت هاردکد صفر؛ eq = ۱۳۴ خام («eq(») − ۲ تعریف = موتور ۵۱ + وب ۸۱ — دقیقاً همان چرخه‌های قبل.
+  محیط پایتون ندارد — `--selftest` اجرا نشد؛ وارسی مرور دستی + fetch-back بایت‌دقیق بود. کاندیدهای ردشدهٔ ثبت‌شدهٔ قبلی (۴۰/۴۳ و غیره) پابرجاست. **Zero new confirmed bugs → NO code changes per «حدس = باگ نیست».**
 - چرخهٔ ۲۰۲۶-۱۲-۲۳ (چرخهٔ ۵۵ — سی‌وچهارمین چرخهٔ متوالی): بدون باگ جدید.
   شواهد بی‌تغییری ریاضی: HEAD `4dce86c2` (docs چرخهٔ ۵۴)؛ telescrape.py = ۵,۰۴۳ خط / ۲۴۳,۸۸۰ بایت، blob `dffbaf3a` (بی‌تغییر از ۱۱-۲۵)؛ bug.md = ۲۸,۶۵۸ بایت، blob `210a66fe` = ریموت؛ نوت‌بوک = ۷,۰۳۸ بایت، blob `53205f83` = ریموت؛ preview `59ee3c43` و COLAB.md `32d5cd38` و PROJECT_HANDOFF.txt `a6dffaa2` بی‌تغییر.
   بازخوانی متمرکز این چرخه (نواحی متفاوت از ۵۳–۵۴): لایهٔ کامل api_logout (NB-11/WB-03/NB-13/NB-31) و کل فرانت‌اند PAGE خط‌به‌خط (سکشن‌های setup/login/main/progress/result/settings/account، دیالوگ‌ها، ماشین poll با WB-05/12/45/18/NB-29/25/34/32/40/41/49، escapeHtml/NB-16، dlgClose/NB-44، loadZips/moveZip با WB-10 و ts_mv_dest، buildSpeedSeg/mbToggle/WB-13، applyTheme و matchMedia، و فرم‌های setupForm/codeForm/twoFaForm/resendBtn/setForm با گاردهای busy/NB-35). همگی سالم و منطبق بر فیکس‌های ثبت‌شده.
