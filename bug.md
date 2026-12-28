@@ -1,4 +1,3 @@
-# bug.md — TeleScrape (نسخه‌ی ۲ فشرده — ۲۰۲۶-۱۱-۲۸)
 
 فهرست باگ‌ها + قواعد ایجنت‌ها — فارسی، UTF-8.
 این فایل در کامیت f235be8 (۲۰۲۶-۱۰-۲۸ ۱۲:۰۱) عمداً خالی شد تا پس از بسته‌شدن
@@ -56,6 +55,7 @@
 
 ## بسته‌شده‌ها (خلاصه)
 - NB-1 … NB-22: همه بسته شدند (آخرین‌ها: NB-20/21 تایید کاربر ۲۰۲۶-۱۰-۲۸؛
+- چرخهٔ ۲۰۲۶-۱۲-۲۸ (چرخهٔ ۶۰ — دوازدهمین چرخهٔ متوالی): بدون باگ جدید (HEAD `5c6cc53c`؛ blob `dffbaf3a` — فایل کد از چرخهٔ ۳۳ تغییر نکرده). بازخوانی کامل خط‌به‌خط موتور (UI helpers، Throttle/tg_call، crypto بکاپ NB-12، secrets/NB-15، download/scrape، login، لانچر NB-21، ماشین حالت وب WB-14، همهٔ endpointها، gate/TUN، selftestها) + اسکن فرانت (fetch/token/escapeHtml/localStorage). کاندیدهای ردشده: دوباره‌نویسی مقصدِ هم‌نام در api_zip_move (عمدی، الگوی پروژه)، _rm(tmp_enc) پس از os.replace موفق در make_session_backup (بی‌ضرر)، رقابت دو api_progress روی _drain_msgs (هر پیام یک‌بار پاپ می‌شود)، _finish_login بدون گارد STATE["app"] (api_login_start همیشه پیش از آن _get_app می‌زند)، --selftest در cli_main (مسیر مرده؛ main خودش هندل می‌کند)، برش sent به ۱۲۸ بایت در _check_token (توکن ۴۸ نویسه‌ای است). تست اجرایی در این محیط ممکن نشد (بدون پایتون/شبکه)؛ آخرین وارسی ماشینی ۵۱/۸۱ در چرخهٔ ۱۱-۱۴ و blob از آن پس ثابت است.
 - چرخهٔ ۲۰۲۶-۱۲-۲۶ (چرخهٔ ۵۹ — سی‌ونهمین چرخهٔ متوالی): بدون باگ جدید.
   شواهد بی‌تغییری ریاضی: HEAD `6cc626b2` (docs چرخهٔ ۵۸)؛ telescrape.py = ۵,۰۴۲ خط / ۲۴۳,۸۸۰ بایت، blob `dffbaf3a` (بی‌تغییر از ۱۱-۲۵)؛ bug.md = ۳۶,۸۳۶ بایت، blob `b8f64e36` = ریموت؛ نوت‌بوک = ۷,۰۳۸ بایت، blob `53205f83` = ریموت؛ preview `59ee3c43` و COLAB.md `32d5cd38` و PROJECT_HANDOFF.txt `a6dffaa2` بی‌تغییر (git-blob-sha محلی هر شش فایل دقیقاً = ریموت).
   بازخوانی متمرکز این چرخه (نواحی متفاوت از ۵۶–۵۸): هستهٔ انتخاب/CLI موتور — load_dialogs (۳تلاش/timeout ۶۰۰/FloodWait-nap)، _match/item_row/pick_from_list (صفحه‌بندی/جست‌وجو/انتخاب با آیدی منفی)، TME_RE/USERNAME_RE/_get_entity و resolve کامل (t.me/c با PeerChannel/برچسب invite-لینک/آیدی مثبت-منفی با resolve_id)، export_list با chmod 0o600؛ به‌همراه هدر/کانفیگ/PROFILES، سکشن کامل strings S (fa/en — تساوی کلیدها ماشینی، تنها اختلافِ استخراج = خط نشانگر «fa» خودش)، Throttle کامل (jitter/rest/cap 4x/decay)، tg_call/NB-28 و download/NB-06 (DiskLow، STALL، سقف مستقل floods، os.replace پس از ۰بایتی) — همگی سالم.
