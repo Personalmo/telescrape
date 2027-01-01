@@ -55,6 +55,11 @@
 
 ## بسته‌شده‌ها (خلاصه)
 - NB-1 … NB-22: همه بسته شدند (آخرین‌ها: NB-20/21 تایید کاربر ۲۰۲۶-۱۰-۲۸؛
+- چرخهٔ ۲۰۲۷-۰۱-۰۱ (چرخهٔ ۶۵ — چهل‌وچهارمین چرخهٔ متوالی، اولین اجرای ۲۰۲۷): بدون باگ جدید.
+  شواهد بی‌تغییری ریاضی: HEAD `0b952f27` (docs چرخهٔ ۶۴)؛ telescrape.py = ۵,۰۴۲ خط / ۲۴۳,۸۸۰ بایت، blob `dffbaf3a` (بی‌تغییر از ۱۱-۲۵)؛ bug.md ۴۹,۹۰۴ بایت / blob `b5834e02` = ریموت؛ نوت‌بوک `53205f83`، preview `59ee3c43`، COLAB.md `32d5cd38`، PROJECT_HANDOFF.txt `a6dffaa2` — همهٔ git-blob-sha محلی = ریموت (صفر رانش).
+  بازخوانی متمرکز این چرخه (نواحی متفاوت از ۶۲–۶۴): ماشین کامل حالت لاگین وب (api_login_start/NB-12/26/30/31، api_login_code/NB-46، resend، 2fa/WB-07، _finish_login/NB-39/47/48، _connect_and_flow/NB-27، _res_payload/WEB-08، _job_payload/WB-14) + لانچر colab_launch کامل (drive/NB-20/pkill/پروب/TUN) + main + کلاس App کامل (NB-24/14/save_settings/cleanup_legacy/NB-15) + api_settings_get/post (WB-04) + api_logout (NB-11/13/31/WB-03) — همگی سالم.
+  اسکن‌های ماشینی بی‌یافته (except لخت صفر، eval/exec/pickle صفر، U+FFFD صفر، نشانهٔ سکرت صفر؛ تنها «XXXX2» خط ۲۰۰۲ = منفی‌ساز عمدی خودتست)؛ eq = ۱۳۴ خام − ۲ تعریف = موتور ۵۱ + وب ۸۱؛ شمارش مستقل جداول رشته: ۱۸۰ = ۸۹×۲ + ۲ نشانگر fa/en و ۱۱۴ = ۵۶×۲ + ۲ (S/W_PARITY_OK)؛ نوت‌بوک JSON معتبر (۱۰ سلول، صفر U+FFFD)؛ ۰ آیتم باز؛ هم‌گامی preview/PAGE با diff واقعی (هدر + شیم + ترمیناتور — SYNC_OK).
+  تست اجرایی در این محیط ممکن نشد (بدون پایتون/شبکه)؛ آخرین وارسی ماشینی ۵۱/۸۱ در چرخهٔ ۱۱-۱۴ و blob از آن پس ثابت است. Remaining: تست Colab با Maral؛ رکورد تکراری چرخهٔ ۴۷ در bug.md پابرجاست.
 - چرخهٔ ۲۰۲۶-۱۲-۳۱ (چرخهٔ ۶۴ — چهل‌وسومین چرخهٔ متوالی، اجرای دوم همان روز): بدون باگ جدید.
   شواهد بی‌تغییری ریاضی: HEAD `7efb802f` (docs چرخهٔ ۶۳)؛ telescrape.py = ۵,۰۴۲ خط / ۲۴۳,۸۸۰ بایت، blob `dffbaf3a` (بی‌تغییر از ۱۱-۲۵)؛ bug.md ۴۷,۸۲۹ بایت / blob `0c3bf028` = ریموت؛ نوت‌بوک `53205f83`، preview `59ee3c43`، COLAB.md `32d5cd38`، PROJECT_HANDOFF.txt `a6dffaa2` — همهٔ git-blob-sha محلی = ریموت.
   بازخوانی متمرکز این چرخه (نواحی متفاوت از ۶۰–۶۳): کل فرانت‌اند PAGE خط‌به‌خط (۳۳۲۵–۴۵۸۴: تم head-script، فرم‌های setup/login/2fa با WB-15/NB-35، loadList/NB-16، openChat/NB-44، موتور poll با WB-05/12/NB-45/25/29/18، logLine/PHASE_FA/tickUpd/UIUX-03، showResult/WB-09/10، loadZips/moveZip با NB-40/41، showSettings/WB-13، askConfirm/UIUX-04، applyTheme/matchMedia، boot/NB-31) — همگی سالم.
